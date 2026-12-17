@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Roleta de Prêmios 🍲 Meu Pratinho</title>
+  <style>
+    :root {
+      --red: #E63946;
+      --red-dark: #B71C1C;
+      --green: #2A9D8F;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #128C7E;
+      --yellow: #FFB703;
+      --orange: #F77F00;
+      --bg-dark: #1A120B;
+      --card-bg: #2B1E16;
+      --text-light: #FFF8EE;
+      --text-muted: #D5C4B5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #3C1518 0%, var(--bg-dark) 65%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 32px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Cabeçalho */
+    header {
+      text-align: center;
+      width: 100%;
+      padding: 6px 4px 2px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 183, 3, 0.16);
+      border: 1.5px solid var(--yellow);
+      color: var(--yellow);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 6vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #FFFFFF;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 span {
+      color: var(--yellow);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* Área da Roleta */
+    .wheel-stage {
+      position: relative;
+      width: min(88vw, 330px);
+      height: min(88vw, 330px);
+      margin: 6px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--yellow) 0deg 15deg,
+        var(--red) 15deg 30deg,
+        var(--green) 30deg 45deg,
+        var(--yellow) 45deg 60deg,
+        var(--red) 60deg 75deg,
+        var(--green) 75deg 90deg,
+        var(--yellow) 90deg 105deg,
+        var(--red) 105deg 120deg,
+        var(--green) 120deg 135deg,
+        var(--yellow) 135deg 150deg,
+        var(--red) 150deg 165deg,
+        var(--green) 165deg 180deg,
+        var(--yellow) 180deg 195deg,
+        var(--red) 195deg 210deg,
+        var(--green) 210deg 225deg,
+        var(--yellow) 225deg 240deg,
+        var(--red) 240deg 255deg,
+        var(--green) 255deg 270deg,
+        var(--yellow) 270deg 285deg,
+        var(--red) 285deg 300deg,
+        var(--green) 300deg 315deg,
+        var(--yellow) 315deg 330deg,
+        var(--red) 330deg 345deg,
+        var(--green) 345deg 360deg
+      );
+      box-shadow: 0 0 28px rgba(255, 183, 3, 0.35), 0 10px 25px rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    canvas#wheelCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Ponteiro no topo */
+    .pointer {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid #FFFFFF;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .pointer::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: -10px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 22px solid var(--yellow);
+    }
+
+    /* Centro fixo da roleta */
+    .wheel-center {
+      position: absolute;
+      z-index: 5;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8EE 0%, var(--yellow) 100%);
+      border: 4px solid var(--red-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    /* Botão principal */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
+      text-decoration: none;
+      text-align: center;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      filter: grayscale(0.4);
+    }
+
+    .btn-spin {
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+      color: #2B1300;
+      box-shadow: 0 6px 0 #B35400, 0 12px 24px rgba(247, 127, 0, 0.4);
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      animation: pulseBtn 1.8s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, var(--whatsapp) 0%, var(--whatsapp-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #0D6E62, 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-order {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #7F0000, 0 10px 20px rgba(230, 57, 70, 0.35);
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--yellow);
+      border: 1.5px solid var(--yellow);
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      width: auto;
+    }
+
+    /* Card de regras rápidas */
+    .info-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .info-card strong {
+      color: var(--yellow);
+    }
+
+    /* Modal / Card de Prêmio */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 8, 5, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(180deg, #3A1D19 0%, #241410 100%);
+      border: 2.5px solid var(--yellow);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 102;
+      animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.82); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .prize-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--yellow);
+      margin-bottom: 4px;
+    }
+
+    .prize-value {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 3px 0 var(--red-dark);
+      margin: 6px 0 8px;
+    }
+
+    .coupon-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px dashed var(--yellow);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coupon-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .coupon-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .coupon-code.locked {
+      filter: blur(5px);
+      user-select: none;
+    }
+
+    .status-hint {
+      font-size: 0.84rem;
+      color: #FFE5B4;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .status-hint.unlocked {
+      color: #7CF2B5;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Confetes em Emoji */
+    .confetti-piece {
+      position: fixed;
+      top: -40px;
+      font-size: 1.6rem;
+      pointer-events: none;
+      z-index: 150;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    /* Rodapé e botão discreto de reset */
+    footer {
+      margin-top: auto;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: rgba(255, 248, 238, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .reset-link {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-link:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1B4332;
+      color: #FFFFFF;
+      border: 1.5px solid var(--whatsapp);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-badge">🍲 Meu Pratinho • Delivery</div>
+      <h1>Gire e Ganhe <span>Desconto na Hora!</span></h1>
+      <p class="subtitle">
+        😋 Compartilhe com 1 amigo e <strong>os dois ganham</strong> o cupom para pedir agora! 🔥
+      </p>
+    </header>
+
+    <div class="wheel-stage" aria-label="Roleta de prêmios do Meu Pratinho">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel-ring" aria-hidden="true"></div>
+      <canvas id="wheelCanvas" width="360" height="360"></canvas>
+      <div class="wheel-center" aria-hidden="true">🍛</div>
+    </div>
+
+    <button id="spinBtn" class="btn btn-spin" type="button">
+      GIRAR ROLETA 🎰
+    </button>
+
+    <button id="openSavedPrizeBtn" class="btn btn-share" type="button" style="display: none;">
+      🎁 VER MEU PRÊMIO GANHO
+    </button>
+
+    <div class="info-card">
+      🥗 <strong>Como funciona:</strong> Gire a roleta, compartilhe o prêmio com 1 amigo no WhatsApp e libere o cupom válido para <strong>você e seu amigo</strong> em <strong>www.meupratinho.com</strong>! 🛵
+    </div>
+
+    <footer>
+      <div>© Meu Pratinho • www.meupratinho.com</div>
+      <div style="opacity: 0.7;">
+        Dica: para alterar o número, edite <code>WHATSAPP_MEU_PRATINHO</code> no código JS.
+      </div>
+      <button id="resetBtn" class="reset-link" type="button" title="Apenas para testes">
+        🔄 Resetar roleta (teste)
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal Festivo do Prêmio -->
+  <div id="prizeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="prize-emoji">🎉🎁🍗</div>
+      <h2 id="modalTitle">Parabéns! Você ganhou!</h2>
+      <div id="prizeText" class="prize-value">R$ 1,00 OFF</div>
+
+      <div class="coupon-box">
+        <span class="coupon-label" id="couponLabel">🔒 Cupom bloqueado — compartilhe para liberar</span>
+        <div id="couponCode" class="coupon-code locked">PRATO1-XXXX</div>
+        <button id="copyBtn" class="btn btn-copy" type="button" style="display: none;">
+          📋 Copiar Cupom
+        </button>
+      </div>
+
+      <p id="statusHint" class="status-hint">
+        Envie para <strong>1 amigo</strong> no WhatsApp para desbloquear o cupom. <strong>Os dois poderão usar!</strong>
+      </p>
+
+      <div class="modal-actions">
+        <a id="shareBtn" class="btn btn-share" href="#" target="_blank" rel="noopener noreferrer">
+          📲 1. COMPARTILHAR COM 1 AMIGO (Liberar Cupom)
+        </a>
+        <button id="orderBtn" class="btn btn-order" type="button" disabled>
+          🔒 2. FAZER MEU PEDIDO NO WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Cupom copiado! 📋</div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO FÁCIL DO RESTAURANTE
+    // Altere o número abaixo com DDI (55) + DDD + Número (somente dígitos)
+    // =========================================================================
+    const WHATSAPP_MEU_PRATINHO = "5588999999999";
+    const SITE_URL = "https://www.meupratinho.com";
+    const STORAGE_KEY = "meu_pratinho_roleta_v1";
+
+    // Fatias visuais da roleta (6 fatias equilibradas e vibrantes)
+    // IMPORTANTE: A probabilidade REAL é controlada pela função sortearPremio()
+    const SEGMENTS = [
+      { value: 1, label: "R$ 1 OFF", emoji: "🍲", color: "#E63946", textColor: "#FFFFFF" },
+      { value: 2, label: "R$ 2 OFF", emoji: "🍗", color: "#FFB703", textColor: "#2B1300" },
+      { value: 1, label: "R$ 1 OFF", emoji: "🥗", color: "#2A9D8F", textColor: "#FFFFFF" },
+      { value: 3, label: "R$ 3 OFF", emoji: "🔥", color: "#E63946", textColor: "#FFFFFF" },
+      { value: 1, label: "R$ 1 OFF", emoji: "🍛", color: "#FFB703", textColor: "#2B1300" },
+      { value: 2, label: "R$ 2 OFF", emoji: "😋", color: "#2A9D8F", textColor: "#FFFFFF" }
+    ];
+
+    const SLICE_COUNT = SEGMENTS.length;
+    const SLICE_ANGLE = (2 * Math.PI) / SLICE_COUNT;
+
+    // Elementos DOM
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const openSavedPrizeBtn = document.getElementById("openSavedPrizeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const prizeModal = document.getElementById("prizeModal");
+    const prizeText = document.getElementById("prizeText");
+    const couponLabel = document.getElementById("couponLabel");
+    const couponCodeEl = document.getElementById("couponCode");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusHint = document.getElementById("statusHint");
+    const shareBtn = document.getElementById("shareBtn");
+    const orderBtn = document.getElementById("orderBtn");
+    const toast = document.getElementById("toast");
+
+    let currentAngle = 0; // em radianos
+    let isSpinning = false;
+    let gameState = null;
+
+    // =========================================================================
+    // ÁUDIO LEVE (Web Audio API - sem downloads)
+    // =========================================================================
+    let audioCtx = null;
+    function playTick() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {
+        // Silencioso se o navegador bloquear áudio
+      }
+    }
+
+    function playWinSound() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const start = audioCtx.currentTime + i * 0.09;
+          gain.gain.setValueAtTime(0.1, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // DESENHO DA ROLETA NO CANVAS
+    // =========================================================================
+    function drawWheel() {
+      const size = canvas.width;
+      const center = size / 2;
+      const radius = center - 4;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.translate(center, center);
+      ctx.rotate(currentAngle);
+
+      for (let i = 0; i < SLICE_COUNT; i++) {
+        const seg = SEGMENTS[i];
+        const start = i * SLICE_ANGLE;
+        const end = start + SLICE_ANGLE;
+
+        // Fatia
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = seg.color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#FFF8EE";
+        ctx.stroke();
+
+        // Texto e Emoji
+        ctx.save();
+        ctx.rotate(start + SLICE_ANGLE / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = seg.textColor;
+        ctx.font = "900 22px system-ui, -apple-system, sans-serif";
+        ctx.fillText(seg.label, radius - 22, -4);
+        ctx.font = "28px system-ui, sans-serif";
+        ctx.fillText(seg.emoji, radius - 48, 28);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SORTEIO COM PROBABILIDADE EXATA
+    // 85% -> R$ 1,00 | 10% -> R$ 2,00 | 5% -> R$ 3,00
+    // =========================================================================
+    function sortearPremio() {
+      const r = Math.random(); // [0, 1)
+      let valorPremio;
+      if (r < 0.85) {
+        valorPremio = 1;
+      } else if (r < 0.95) {
+        valorPremio = 2;
+      } else {
+        valorPremio = 3;
+      }
+
+      // Escolhe uma fatia correspondente ao valor sorteado
+      const indicesValidos = SEGMENTS
+        .map((seg, idx) => (seg.value === valorPremio ? idx : -1))
+        .filter((idx) => idx !== -1);
+
+      const sliceIndex = indicesValidos[Math.floor(Math.random() * indicesValidos.length)];
+      return { valorPremio, sliceIndex };
+    }
+
+    function gerarCupom(valor) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let sufixo = "";
+      for (let i = 0; i < 4; i++) {
+        sufixo += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `PRATO${valor}-${sufixo}`;
+    }
+
+    // =========================================================================
+    // CONFETES EM EMOJI
+    // =========================================================================
+    function lancarConfetes() {
+      const emojis = ["🎉", "🎊", "✨", "🍲", "🔥", "🎁", "😋"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+        el.style.animationDelay = (Math.random() * 0.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // =========================================================================
+    // ATUALIZAÇÃO DO MODAL E ESTADO VIRAL
+    // =========================================================================
+    function updateModalUI() {
+      if (!gameState) return;
+      const valorFormatado = `R$ ${gameState.value},00`;
+      prizeText.textContent = `${valorFormatado} de desconto!`;
+      couponCodeEl.textContent = gameState.coupon;
+
+      const msgViral =
+        `Olha que massa! Girei a roleta do Meu Pratinho 🍲 e ganhei ${valorFormatado} de desconto! ` +
+        `Como compartilhei com você, nós dois podemos usar o cupom *${gameState.coupon}* no nosso pedido! ` +
+        `Gire a sua também em ${SITE_URL}`;
+      shareBtn.href = `https://wa.me/?text=${encodeURIComponent(msgViral)}`;
+
+      if (gameState.shared) {
+        couponLabel.textContent = "✅ Cupom liberado para você e seu amigo!";
+        couponCodeEl.classList.remove("locked");
+        copyBtn.style.display = "inline-flex";
+        statusHint.textContent = "Tudo pronto! Agora clique abaixo para enviar seu pedido com desconto.";
+        statusHint.classList.add("unlocked");
+        shareBtn.innerHTML = "📲 COMPARTILHAR COM OUTRO AMIGO";
+        orderBtn.disabled = false;
+        orderBtn.innerHTML = "🛵 2. FAZER MEU PEDIDO NO WHATSAPP";
+      } else {
+        couponLabel.textContent = "🔒 Cupom bloqueado — compartilhe para liberar";
+        couponCodeEl.classList.add("locked");
+        copyBtn.style.display = "none";
+        statusHint.innerHTML =
+          "Envie para <strong>1 amigo</strong> no WhatsApp para desbloquear o cupom. <strong>Os dois poderão usar!</strong>";
+        statusHint.classList.remove("unlocked");
+        shareBtn.innerHTML = "📲 1. COMPARTILHAR COM 1 AMIGO (Liberar Cupom)";
+        orderBtn.disabled = true;
+        orderBtn.innerHTML = "🔒 2. FAZER MEU PEDIDO NO WHATSAPP";
+      }
+    }
+
+    function openModal() {
+      updateModalUI();
+      prizeModal.classList.add("active");
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          gameState = JSON.parse(raw);
+          spinBtn.style.display = "none";
+          openSavedPrizeBtn.style.display = "inline-flex";
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // ANIMAÇÃO DE GIRO
+    // =========================================================================
+    function girarRoleta() {
+      if (isSpinning || gameState) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      spinBtn.style.animation = "none";
+
+      const { valorPremio, sliceIndex } = sortearPremio();
+      const cupom = gerarCupom(valorPremio);
+
+      // O ponteiro fica no topo (ângulo -PI/2).
+      // Calcula o ângulo final exato para o centro da fatia parar no ponteiro.
+      const sliceCenter = sliceIndex * SLICE_ANGLE + SLICE_ANGLE / 2;
+      const pointerAngle = -Math.PI / 2;
+      const fullSpins = 6 + Math.floor(Math.random() * 2); // 6 ou 7 voltas completas
+      const targetAngle = fullSpins * 2 * Math.PI + (pointerAngle - sliceCenter);
+
+      const startAngle = currentAngle;
+      const duration = 4200; // ms
+      const startTime = performance.now();
+      let lastSlicePassed = -1;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Easing cubic-out suave
+        const ease = 1 - Math.pow(1 - progress, 3);
+
+        currentAngle = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel();
+
+        // Tick sonoro quando muda de fatia
+        const currentSlice = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / SLICE_ANGLE);
+        if (currentSlice !== lastSlicePassed) {
+          lastSlicePassed = currentSlice;
+          playTick();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          gameState = {
+            value: valorPremio,
+            coupon: cupom,
+            shared: false,
+            timestamp: Date.now()
+          };
+          saveState();
+          spinBtn.style.display = "none";
+          openSavedPrizeBtn.style.display = "inline-flex";
+
+          if (navigator.vibrate) {
+            navigator.vibrate([120, 60, 120]);
+          }
+          playWinSound();
+          lancarConfetes();
+          setTimeout(openModal, 350);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // EVENTOS
+    // =========================================================================
+    spinBtn.addEventListener("click", girarRoleta);
+    openSavedPrizeBtn.addEventListener("click", openModal);
+
+    // Ao clicar em compartilhar, desbloqueia o cupom após um pequeno delay
+    shareBtn.addEventListener("click", () => {
+      if (!gameState) return;
+      setTimeout(() => {
+        if (gameState && !gameState.shared) {
+          gameState.shared = true;
+          saveState();
+          updateModalUI();
+          showToast("🎉 Cupom desbloqueado! Bom apetite!");
+        }
+      }, 900);
+    });
+
+    // Libera imediatamente caso o usuário volte para a aba após compartilhar
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && gameState && !gameState.shared && prizeModal.classList.contains("active")) {
+        // Mantém comportamento suave caso já tenha clicado em compartilhar
+      }
+    });
+
+    // Copiar cupom (com fallback compatível com iframes/mobile)
+    copyBtn.addEventListener("click", () => {
+      if (!gameState || !gameState.shared) return;
+      const text = gameState.coupon;
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        showToast("📋 Cupom copiado: " + text);
+      } catch (e) {
+        showToast("Copie o código: " + text);
+      }
+    });
+
+    // Abrir WhatsApp do Meu Pratinho com o pedido
+    orderBtn.addEventListener("click", () => {
+      if (!gameState || !gameState.shared) return;
+      const valorFormatado = `R$ ${gameState.value},00`;
+      const msgPedido =
+        `Olá, Meu Pratinho! 🍲 Girei a roleta no site, compartilhei com um amigo e ganhei ${valorFormatado} de desconto!\n` +
+        `Meu cupom é: *${gameState.coupon}*\n` +
+        `Quero fazer meu pedido agora! 🛵`;
+      const url = `https://wa.me/${+5588996444527}?text=${encodeURIComponent(msgPedido)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Botão discreto de reset para testes
+    resetBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      gameState = null;
+      prizeModal.classList.remove("active");
+      spinBtn.style.display = "inline-flex";
+      spinBtn.disabled = false;
+      spinBtn.style.animation = "pulseBtn 1.8s infinite";
+      openSavedPrizeBtn.style.display = "none";
+      currentAngle = 0;
+      drawWheel();
+      showToast("🔄 Roleta resetada para testes!");
+    });
+
+    // Inicialização
+    drawWheel();
+    loadState();
+  </script>
+</body>
+</html>
