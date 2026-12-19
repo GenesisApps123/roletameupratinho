@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Roleta de Prêmios - Meu Pratinho</title>
+  <title>Roleta de Prêmios - Natal Encantado Meu Pratinho</title>
   <style>
     :root {
       --red: #E63946;
@@ -40,7 +40,7 @@
       max-width: 430px;
       background: var(--card-bg);
       border-radius: 24px;
-      padding: 18px 16px 22px;
+      padding: 16px 16px 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
       border: 4px solid var(--yellow);
       text-align: center;
@@ -52,7 +52,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
@@ -61,7 +61,7 @@
       background: var(--green);
       color: #fff;
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 5px 12px;
       border-radius: 999px;
       letter-spacing: 0.4px;
@@ -74,15 +74,32 @@
       border: 2px solid #D6C5A5;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #4A3222;
       cursor: pointer;
     }
 
+    /* Logo Natal Encantado no início da ferramenta */
+    .hero-logo-wrap {
+      width: 100%;
+      margin: 2px auto 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+    }
+
     h1 {
       color: var(--red);
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       line-height: 1.15;
       font-weight: 900;
       text-shadow: 1px 1px 0 var(--yellow);
@@ -90,16 +107,17 @@
     }
 
     .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #5C4033;
       margin-bottom: 14px;
       font-weight: 600;
+      line-height: 1.35;
     }
 
     .wheel-wrapper {
       position: relative;
-      width: 285px;
-      height: 285px;
+      width: 280px;
+      height: 280px;
       margin: 0 auto 16px;
     }
 
@@ -139,15 +157,15 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       background: linear-gradient(145deg, #FFD166, #FFB703);
       border: 4px solid #fff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       box-shadow: 0 4px 10px rgba(0,0,0,0.35);
       pointer-events: none;
       z-index: 5;
@@ -158,7 +176,7 @@
       border: none;
       border-radius: 14px;
       padding: 14px 16px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
@@ -243,8 +261,37 @@
     .prize-desc {
       font-size: 0.88rem;
       color: #4A3222;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.35;
+    }
+
+    /* Barra de progresso dos 3 amigos */
+    .share-progress-area {
+      margin: 8px 0 12px;
+    }
+
+    .share-progress-text {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7A4F01;
+      margin-bottom: 5px;
+    }
+
+    .progress-wrap {
+      background: #EFE4CE;
+      border-radius: 999px;
+      height: 13px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #D6C5A5;
+    }
+
+    .share-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #E63946, #FFB703, #16A34A);
+      border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
     .coupon-box {
@@ -269,6 +316,7 @@
       font-size: 0.78rem;
       color: #6B7280;
       margin-top: 6px;
+      line-height: 1.3;
     }
 
     /* Rodapé / Local da Logo */
@@ -293,7 +341,7 @@
       padding: 8px 18px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--yellow-light);
       letter-spacing: 0.4px;
     }
@@ -352,17 +400,7 @@
       font-size: 0.95rem;
     }
 
-    .progress-wrap {
-      background: #EFE4CE;
-      border-radius: 999px;
-      height: 12px;
-      width: 100%;
-      overflow: hidden;
-      margin-bottom: 6px;
-      border: 1px solid #D6C5A5;
-    }
-
-    .progress-bar {
+    .rules-progress-bar {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #16A34A, #FFB703, #E63946);
@@ -374,6 +412,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: #5C4033;
+      margin-top: 5px;
       margin-bottom: 12px;
       text-align: right;
     }
@@ -426,12 +465,22 @@
 
   <main class="container">
     <div class="top-bar">
-      <div class="badge-top">🎉 Promoção Relâmpago</div>
+      <div class="badge-top">🎄 Natal Encantado</div>
       <button id="soundToggle" class="sound-toggle" title="Ativar ou desativar sons">🔊 Som: ON</button>
     </div>
 
-    <h1>Roleta de Prêmios<br>Meu Pratinho!</h1>
-    <p class="subtitle">Gire quantas vezes quiser! Compartilhe com um amigo e <strong>os dois ganham desconto</strong>! 🍽️🔥</p>
+    <!-- FOTO LOGO.PNG NO INÍCIO DA FERRAMENTA (COM FALLBACK PARA LOGO.JPG) -->
+    <div class="hero-logo-wrap">
+      <img
+        src="logo.png"
+        onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'logo.jpg'; }"
+        alt="Natal Encantado - Meu Pratinho Várzea Alegre"
+        class="hero-logo"
+      />
+    </div>
+
+    <h1>Roleta de Prêmios!</h1>
+    <p class="subtitle">Gire quantas vezes quiser! Envie para <strong>3 amigos</strong> no WhatsApp para desbloquear seu desconto! 🎁🍽️</p>
 
     <div class="wheel-wrapper">
       <div class="pointer"></div>
@@ -446,14 +495,22 @@
       <div id="prizeTitle" class="prize-title"></div>
       <p id="prizeDesc" class="prize-desc"></p>
 
+      <!-- Barra de progresso dos 3 amigos -->
+      <div id="shareProgressArea" class="share-progress-area">
+        <div id="shareProgressText" class="share-progress-text">Enviado para 0 de 3 amigos (0%)</div>
+        <div class="progress-wrap">
+          <div id="shareProgressBar" class="share-progress-bar"></div>
+        </div>
+      </div>
+
       <div id="couponDisplay" class="coupon-box coupon-locked">MP-XXXX</div>
 
-      <!-- Passo 1: Compartilhar com um amigo (obrigatório para liberar) -->
+      <!-- Passo 1: Compartilhar com 3 amigos (obrigatório para liberar) -->
       <button id="shareBtn" class="btn btn-share">
-        📲 Compartilhar com 1 Amigo p/ Liberar
+        📲 Enviar p/ Amigo (0/3)
       </button>
 
-      <!-- Passo 2: Fazer o pedido no WhatsApp do Meu Pratinho (liberado após compartilhar) -->
+      <!-- Passo 2: Fazer o pedido no WhatsApp do Meu Pratinho (liberado após 3 envios) -->
       <a id="orderBtn" href="#" target="_blank" class="btn btn-order" style="display: none;">
         🍔 Pedir no WhatsApp com Cupom
       </a>
@@ -463,15 +520,13 @@
       </button>
 
       <p id="hintText" class="hint-text">
-        ⚠️ Envie o link para um amigo no WhatsApp para desbloquear o cupom válido para os dois.
+        ⚠️ Envie o link para 3 amigos no WhatsApp para desbloquear o cupom de desconto.
       </p>
     </section>
   </main>
 
   <!-- Rodapé com local da logomarca -->
   <footer class="footer-logo">
-    <!-- Para usar sua imagem de logo, troque a div abaixo por:
-         <img src="logo.png" alt="Meu Pratinho" style="max-height: 52px; width: auto; border-radius: 10px;" /> -->
     <div class="logo-badge">
       <span>🍲</span>
       <span>MEU PRATINHO</span>
@@ -488,15 +543,15 @@
       </div>
 
       <div class="progress-wrap">
-        <div id="rulesProgressBar" class="progress-bar"></div>
+        <div id="rulesProgressBar" class="rules-progress-bar"></div>
       </div>
       <div id="rulesProgressLabel" class="progress-label">Carregando regras... 0%</div>
 
       <ul class="rules-list">
         <li class="highlight">⚠️ Limite por compra: Só é permitido usar <strong>1 (um) cupom por pedido ou por compra</strong>. Cupons não são cumulativos!</li>
-        <li>🤝 <strong>Regra do amigo:</strong> Para liberar o cupom, é obrigatório compartilhar o link com 1 amigo no WhatsApp antes de finalizar o pedido.</li>
+        <li>🤝 <strong>Regra dos 3 amigos:</strong> Para liberar o cupom, é obrigatório compartilhar o link com <strong>3 amigos</strong> no WhatsApp antes de finalizar o pedido.</li>
         <li>🎁 <strong>Descontos válidos:</strong> R$ 1,00 OFF (85% de chance), R$ 2,00 OFF (10% de chance) ou R$ 3,00 OFF (5% de chance).</li>
-        <li>🔄 <strong>Giros livres:</strong> Você pode girar a roleta quantas vezes quiser, mas cada giro exige um novo compartilhamento para liberar o novo cupom.</li>
+        <li>🔄 <strong>Giros livres:</strong> Você pode girar a roleta quantas vezes quiser, mas cada giro exige um novo compartilhamento com 3 amigos para liberar o novo cupom.</li>
         <li>📲 <strong>Validação:</strong> Envie a mensagem automática com o código do cupom diretamente no WhatsApp do <strong>Meu Pratinho</strong> ao fazer seu pedido.</li>
       </ul>
 
@@ -511,8 +566,9 @@
     // CONFIGURAÇÃO - COLOQUE AQUI O SEU NÚMERO COM DDI+DDD
     // Exemplo: 5588999999999
     // =====================================================
-    const WHATSAPP_MEU_PRATINHO = "5588996444527";
+    const WHATSAPP_MEU_PRATINHO = "5588999999999";
     const SITE_URL = "https://www.meupratinho.com";
+    const REQUIRED_SHARES = 3;
 
     // Fatias da roleta (visual)
     const segments = [
@@ -532,6 +588,9 @@
     const prizeTitle = document.getElementById("prizeTitle");
     const prizeDesc = document.getElementById("prizeDesc");
     const couponDisplay = document.getElementById("couponDisplay");
+    const shareProgressArea = document.getElementById("shareProgressArea");
+    const shareProgressText = document.getElementById("shareProgressText");
+    const shareProgressBar = document.getElementById("shareProgressBar");
     const shareBtn = document.getElementById("shareBtn");
     const orderBtn = document.getElementById("orderBtn");
     const spinAgainBtn = document.getElementById("spinAgainBtn");
@@ -549,6 +608,7 @@
     let isSpinning = false;
     let currentPrize = 1;
     let currentCoupon = "";
+    let shareCount = 0;
     let soundEnabled = true;
 
     // =====================================================
@@ -587,11 +647,10 @@
     }
 
     function playWinSound() {
-      // Fanfarra alegre de vitória
-      playTone(523.25, 0.14, "triangle", 0.11, 0.00); // Dó
-      playTone(659.25, 0.14, "triangle", 0.11, 0.12); // Mi
-      playTone(783.99, 0.16, "triangle", 0.11, 0.24); // Sol
-      playTone(1046.50, 0.35, "sine", 0.12, 0.36);    // Dó agudo
+      playTone(523.25, 0.14, "triangle", 0.11, 0.00);
+      playTone(659.25, 0.14, "triangle", 0.11, 0.12);
+      playTone(783.99, 0.16, "triangle", 0.11, 0.24);
+      playTone(1046.50, 0.35, "sine", 0.12, 0.36);
     }
 
     function playUnlockSound() {
@@ -603,7 +662,6 @@
       playTone(440, 0.07, "sine", 0.06, 0);
     }
 
-    // Sequência de "tec tec" que vai desacelerando junto com a roleta
     function startSpinTicks() {
       let elapsed = 0;
       let interval = 70;
@@ -660,9 +718,9 @@
 
     function sortearPremio() {
       const r = Math.random() * 100;
-      if (r < 85) return 1;      // 85% -> R$ 1,00
-      if (r < 95) return 2;      // 10% -> R$ 2,00
-      return 3;                  //  5% -> R$ 3,00
+      if (r < 85) return 1; // 85% -> R$ 1,00
+      if (r < 95) return 2; // 10% -> R$ 2,00
+      return 3;             //  5% -> R$ 3,00
     }
 
     function gerarCupom(valor) {
@@ -675,7 +733,7 @@
     }
 
     function launchConfetti() {
-      const emojis = ["🎉", "🎊", "💰", "🍽️", "🔥", "✨"];
+      const emojis = ["🎉", "🎄", "💰", "🍽️", "🔥", "✨"];
       for (let i = 0; i < 24; i++) {
         const el = document.createElement("div");
         el.className = "confetti-piece";
@@ -687,6 +745,17 @@
       }
     }
 
+    function updateShareUI() {
+      const pct = Math.min(100, Math.round((shareCount / REQUIRED_SHARES) * 100));
+      shareProgressBar.style.width = pct + "%";
+      shareProgressText.textContent = `Enviado para ${shareCount} de ${REQUIRED_SHARES} amigos (${pct}%)`;
+      const faltam = REQUIRED_SHARES - shareCount;
+
+      if (shareCount < REQUIRED_SHARES) {
+        shareBtn.textContent = `📲 Enviar p/ Amigo (${shareCount}/${REQUIRED_SHARES}) — faltam ${faltam}`;
+      }
+    }
+
     // =====================================================
     // GIRO DA ROLETA (ILIMITADO)
     // =====================================================
@@ -694,9 +763,11 @@
       if (isSpinning) return;
       isSpinning = true;
 
-      // Desbloqueia áudio no primeiro clique
       if (soundEnabled) getAudioCtx();
 
+      shareCount = 0;
+      updateShareUI();
+      shareProgressArea.style.display = "block";
       resultBox.style.display = "none";
       resultBox.classList.remove("unlocked");
       couponDisplay.classList.add("coupon-locked");
@@ -726,9 +797,9 @@
         spinBtn.disabled = false;
 
         prizeTitle.textContent = `🎉 Você ganhou R$ ${currentPrize},00 OFF!`;
-        prizeDesc.innerHTML = `Para <strong>desbloquear o cupom</strong> e ganhar junto com um amigo, compartilhe agora no WhatsApp:`;
+        prizeDesc.innerHTML = `Para <strong>desbloquear o cupom</strong>, compartilhe agora com <strong>3 amigos</strong> no WhatsApp:`;
         couponDisplay.textContent = currentCoupon;
-        hintText.textContent = "⚠️ O botão de pedido no WhatsApp do Meu Pratinho só é liberado após compartilhar com um amigo.";
+        hintText.textContent = "⚠️ O botão de pedido no WhatsApp do Meu Pratinho só é liberado após enviar para 3 amigos.";
 
         resultBox.style.display = "block";
         playWinSound();
@@ -737,37 +808,48 @@
       }, 4600);
     }
 
-    // Compartilhar e liberar cupom
+    // Compartilhar com 3 amigos para liberar o cupom
     shareBtn.addEventListener("click", () => {
       playPopSound();
+
       const shareMessage =
-        `🎁 *Olha o que eu acabei de ganhar na Roleta do Meu Pratinho!*\n\n` +
-        `Ganhei *R$ ${currentPrize},00 de desconto* e se você pedir usando o nosso cupom, *os dois ganham*!\n\n` +
+        `🎄 *Olha o que eu acabei de ganhar na Roleta de Natal do Meu Pratinho!*\n\n` +
+        `Ganhei *R$ ${currentPrize},00 de desconto*! Gire você também e garanta seu cupom!\n\n` +
         `🎟️ Cupom: *${currentCoupon}*\n` +
-        `👉 Gire a roleta também: ${SITE_URL}`;
+        `👉 Gire agora: ${SITE_URL}`;
 
       const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
       window.open(waShareUrl, "_blank");
 
-      const orderMessage =
-        `Olá, *Meu Pratinho*! 🍽️\n` +
-        `Girei a roleta no site e compartilhei com um amigo!\n\n` +
-        `🎟️ *Meu Cupom:* ${currentCoupon}\n` +
-        `💰 *Desconto:* R$ ${currentPrize},00 OFF\n\n` +
-        `Quero fazer meu pedido agora!`;
-
-      orderBtn.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_MEU_PRATINHO}&text=${encodeURIComponent(orderMessage)}`;
-
+      shareCount++;
       setTimeout(() => {
-        resultBox.classList.add("unlocked");
-        couponDisplay.classList.remove("coupon-locked");
-        shareBtn.style.display = "none";
-        orderBtn.style.display = "flex";
-        prizeTitle.textContent = `✅ Cupom Liberado: R$ ${currentPrize},00 OFF!`;
-        prizeDesc.innerHTML = `Agora clique abaixo para enviar seu cupom diretamente no <strong>WhatsApp do Meu Pratinho</strong> e garantir o desconto (1 cupom por pedido):`;
-        hintText.textContent = "🔄 Quer tentar um desconto maior? Clique em \"Girar Novamente\"!";
-        playUnlockSound();
-      }, 800);
+        if (shareCount < REQUIRED_SHARES) {
+          updateShareUI();
+          playPopSound();
+        } else {
+          shareCount = REQUIRED_SHARES;
+          updateShareUI();
+
+          const orderMessage =
+            `Olá, *Meu Pratinho*! 🎄🍽️\n` +
+            `Girei a roleta de Natal no site e compartilhei com 3 amigos!\n\n` +
+            `🎟️ *Meu Cupom:* ${currentCoupon}\n` +
+            `💰 *Desconto:* R$ ${currentPrize},00 OFF\n\n` +
+            `Quero fazer meu pedido agora!`;
+
+          orderBtn.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_MEU_PRATINHO}&text=${encodeURIComponent(orderMessage)}`;
+
+          resultBox.classList.add("unlocked");
+          couponDisplay.classList.remove("coupon-locked");
+          shareBtn.style.display = "none";
+          orderBtn.style.display = "flex";
+          prizeTitle.textContent = `✅ Cupom Liberado: R$ ${currentPrize},00 OFF!`;
+          prizeDesc.innerHTML = `Parabéns! Você enviou para os 3 amigos. Clique abaixo para enviar seu cupom no <strong>WhatsApp do Meu Pratinho</strong> (1 cupom por pedido):`;
+          hintText.textContent = "🔄 Quer tentar um desconto maior? Clique em \"Girar Novamente\"!";
+          playUnlockSound();
+          launchConfetti();
+        }
+      }, 700);
     });
 
     // =====================================================
@@ -823,5 +905,7 @@
   </script>
 </body>
 </html>
+
+
 
 
