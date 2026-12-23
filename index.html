@@ -222,6 +222,15 @@
       margin-bottom: 10px;
     }
 
+    .btn-download {
+      background: linear-gradient(180deg, #16A34A 0%, #15803D 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #0F5E2B;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      padding: 12px;
+    }
+
     .btn-again {
       background: #EFE4CE;
       color: #4A3222;
@@ -294,22 +303,19 @@
       transition: width 0.4s ease;
     }
 
-    .coupon-box {
-      background: #FEF3C7;
-      border: 2px dashed #D97706;
-      border-radius: 10px;
-      padding: 10px;
-      margin: 10px 0 14px;
-      font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: 1px;
-      color: #92400E;
+    /* Preview da imagem PNG do cupom gerado */
+    .coupon-png-wrap {
+      display: none;
+      margin: 12px 0 14px;
+      text-align: center;
     }
 
-    .coupon-locked {
-      filter: blur(5px);
-      user-select: none;
-      pointer-events: none;
+    .coupon-png-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      border: 2px solid #16A34A;
     }
 
     .hint-text {
@@ -480,7 +486,7 @@
     </div>
 
     <h1>Roleta de Prêmios!</h1>
-    <p class="subtitle">Gire quantas vezes quiser! Envie para <strong>3 amigos</strong> no WhatsApp para desbloquear seu desconto! 🎁🍽️</p>
+    <p class="subtitle">Gire quantas vezes quiser! Envie para <strong>3 amigos</strong> no WhatsApp para gerar seu <strong>cupom em imagem PNG</strong>! 🎁🍽️</p>
 
     <div class="wheel-wrapper">
       <div class="pointer"></div>
@@ -503,16 +509,23 @@
         </div>
       </div>
 
-      <div id="couponDisplay" class="coupon-box coupon-locked">MP-XXXX</div>
+      <!-- Imagem PNG do cupom (aparece somente após os 3 compartilhamentos) -->
+      <div id="couponPngWrap" class="coupon-png-wrap">
+        <img id="couponPngImg" src="" alt="Cupom Meu Pratinho em PNG" />
+      </div>
 
-      <!-- Passo 1: Compartilhar com 3 amigos (obrigatório para liberar) -->
+      <!-- Passo 1: Compartilhar com 3 amigos (sem código do cupom) -->
       <button id="shareBtn" class="btn btn-share">
         📲 Enviar p/ Amigo (0/3)
       </button>
 
-      <!-- Passo 2: Fazer o pedido no WhatsApp do Meu Pratinho (liberado após 3 envios) -->
+      <!-- Passo 2: Baixar/Salvar PNG e Abrir WhatsApp do Meu Pratinho -->
+      <button id="downloadPngBtn" class="btn btn-download" style="display: none;">
+        🖼️ Baixar Cupom em PNG
+      </button>
+
       <a id="orderBtn" href="#" target="_blank" class="btn btn-order" style="display: none;">
-        🍔 Pedir no WhatsApp com Cupom
+        🍔 Pedir no WhatsApp do Meu Pratinho
       </a>
 
       <button id="spinAgainBtn" class="btn btn-again">
@@ -520,7 +533,7 @@
       </button>
 
       <p id="hintText" class="hint-text">
-        ⚠️ Envie o link para 3 amigos no WhatsApp para desbloquear o cupom de desconto.
+        ⚠️ Envie o convite para 3 amigos no WhatsApp para revelar e gerar o seu cupom em PNG.
       </p>
     </section>
   </main>
@@ -549,10 +562,10 @@
 
       <ul class="rules-list">
         <li class="highlight">⚠️ Limite por compra: Só é permitido usar <strong>1 (um) cupom por pedido ou por compra</strong>. Cupons não são cumulativos!</li>
-        <li>🤝 <strong>Regra dos 3 amigos:</strong> Para liberar o cupom, é obrigatório compartilhar o link com <strong>3 amigos</strong> no WhatsApp antes de finalizar o pedido.</li>
+        <li>🤝 <strong>Regra dos 3 amigos:</strong> Para revelar o código e gerar seu cupom em PNG, é obrigatório enviar o convite para <strong>3 amigos</strong> no WhatsApp.</li>
         <li>🎁 <strong>Descontos válidos:</strong> R$ 1,00 OFF (85% de chance), R$ 2,00 OFF (10% de chance) ou R$ 3,00 OFF (5% de chance).</li>
-        <li>🔄 <strong>Giros livres:</strong> Você pode girar a roleta quantas vezes quiser, mas cada giro exige um novo compartilhamento com 3 amigos para liberar o novo cupom.</li>
-        <li>📲 <strong>Validação:</strong> Envie a mensagem automática com o código do cupom diretamente no WhatsApp do <strong>Meu Pratinho</strong> ao fazer seu pedido.</li>
+        <li>🔄 <strong>Giros livres:</strong> Você pode girar a roleta quantas vezes quiser, mas cada giro exige um novo compartilhamento com 3 amigos.</li>
+        <li>📲 <strong>Validação:</strong> Baixe a imagem PNG do cupom e envie junto com a mensagem no WhatsApp oficial do <strong>Meu Pratinho</strong> ao fazer seu pedido.</li>
       </ul>
 
       <button id="acceptRulesBtn" class="btn btn-spin" style="margin-bottom: 0; font-size: 0.95rem; padding: 12px;">
@@ -561,10 +574,12 @@
     </div>
   </div>
 
+  <!-- Canvas oculto usado para desenhar e gerar o cupom em PNG -->
+  <canvas id="couponCanvas" width="800" height="440" style="display: none;"></canvas>
+
   <script>
     // =====================================================
-    // CONFIGURAÇÃO - COLOQUE AQUI O SEU NÚMERO COM DDI+DDD
-    // Exemplo: 5588999999999
+    // CONFIGURAÇÃO - WHATSAPP OFICIAL MEU PRATINHO
     // =====================================================
     const WHATSAPP_MEU_PRATINHO = "5588996444527";
     const SITE_URL = "https://www.meupratinho.com";
@@ -582,16 +597,21 @@
 
     const canvas = document.getElementById("wheel");
     const ctx = canvas.getContext("2d");
+    const couponCanvas = document.getElementById("couponCanvas");
+    const couponCtx = couponCanvas.getContext("2d");
+
     const spinBtn = document.getElementById("spinBtn");
     const soundToggle = document.getElementById("soundToggle");
     const resultBox = document.getElementById("resultBox");
     const prizeTitle = document.getElementById("prizeTitle");
     const prizeDesc = document.getElementById("prizeDesc");
-    const couponDisplay = document.getElementById("couponDisplay");
     const shareProgressArea = document.getElementById("shareProgressArea");
     const shareProgressText = document.getElementById("shareProgressText");
     const shareProgressBar = document.getElementById("shareProgressBar");
+    const couponPngWrap = document.getElementById("couponPngWrap");
+    const couponPngImg = document.getElementById("couponPngImg");
     const shareBtn = document.getElementById("shareBtn");
+    const downloadPngBtn = document.getElementById("downloadPngBtn");
     const orderBtn = document.getElementById("orderBtn");
     const spinAgainBtn = document.getElementById("spinAgainBtn");
     const hintText = document.getElementById("hintText");
@@ -608,6 +628,7 @@
     let isSpinning = false;
     let currentPrize = 1;
     let currentCoupon = "";
+    let currentCouponDataUrl = "";
     let shareCount = 0;
     let soundEnabled = true;
 
@@ -732,6 +753,84 @@
       return `MP${valor}-${code}`;
     }
 
+    // =====================================================
+    // GERAÇÃO DA IMAGEM DO CUPOM EM PNG
+    // =====================================================
+    function gerarCupomPNG(valor, codigo) {
+      const w = couponCanvas.width;
+      const h = couponCanvas.height;
+
+      // Fundo gradiente vermelho festivo
+      const grad = couponCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#E63946");
+      grad.addColorStop(0.5, "#B91C1C");
+      grad.addColorStop(1, "#7F1D1D");
+      couponCtx.fillStyle = grad;
+      couponCtx.fillRect(0, 0, w, h);
+
+      // Cartão interno creme com borda amarela
+      couponCtx.fillStyle = "#FFF9EC";
+      couponCtx.beginPath();
+      couponCtx.roundRect(24, 24, w - 48, h - 48, 28);
+      couponCtx.fill();
+
+      couponCtx.lineWidth = 8;
+      couponCtx.strokeStyle = "#FFB703";
+      couponCtx.stroke();
+
+      // Linha tracejada interna tipo voucher
+      couponCtx.save();
+      couponCtx.setLineDash([12, 10]);
+      couponCtx.lineWidth = 4;
+      couponCtx.strokeStyle = "#16A34A";
+      couponCtx.beginPath();
+      couponCtx.roundRect(42, 42, w - 84, h - 84, 20);
+      couponCtx.stroke();
+      couponCtx.restore();
+
+      // Cabeçalho
+      couponCtx.textAlign = "center";
+      couponCtx.fillStyle = "#16A34A";
+      couponCtx.font = "900 26px Arial, sans-serif";
+      couponCtx.fillText("🎄 NATAL ENCANTADO • MEU PRATINHO 🍽️", w / 2, 98);
+
+      // Título principal do desconto
+      couponCtx.fillStyle = "#E63946";
+      couponCtx.font = "900 72px Arial, sans-serif";
+      couponCtx.fillText(`R$ ${valor},00 OFF`, w / 2, 188);
+
+      couponCtx.fillStyle = "#5C4033";
+      couponCtx.font = "700 24px Arial, sans-serif";
+      couponCtx.fillText("CUPOM DE DESCONTO DESBLOQUEADO", w / 2, 228);
+
+      // Caixa do código do cupom
+      couponCtx.fillStyle = "#FEF3C7";
+      couponCtx.beginPath();
+      couponCtx.roundRect(w / 2 - 200, 250, 400, 82, 16);
+      couponCtx.fill();
+      couponCtx.lineWidth = 4;
+      couponCtx.strokeStyle = "#D97706";
+      couponCtx.stroke();
+
+      couponCtx.fillStyle = "#92400E";
+      couponCtx.font = "900 48px 'Courier New', monospace";
+      couponCtx.fillText(codigo, w / 2, 306);
+
+      // Rodapé de regras no cupom
+      const hoje = new Date();
+      const dataStr = hoje.toLocaleDateString("pt-BR");
+      couponCtx.fillStyle = "#3A2618";
+      couponCtx.font = "700 20px Arial, sans-serif";
+      couponCtx.fillText(`Válido: 1 cupom por pedido • Gerado em ${dataStr}`, w / 2, 372);
+
+      couponCtx.fillStyle = "#16A34A";
+      couponCtx.font = "800 18px Arial, sans-serif";
+      couponCtx.fillText("www.meupratinho.com • WhatsApp: (88) 99644-4527", w / 2, 400);
+
+      currentCouponDataUrl = couponCanvas.toDataURL("image/png");
+      couponPngImg.src = currentCouponDataUrl;
+    }
+
     function launchConfetti() {
       const emojis = ["🎉", "🎄", "💰", "🍽️", "🔥", "✨"];
       for (let i = 0; i < 24; i++) {
@@ -770,7 +869,8 @@
       shareProgressArea.style.display = "block";
       resultBox.style.display = "none";
       resultBox.classList.remove("unlocked");
-      couponDisplay.classList.add("coupon-locked");
+      couponPngWrap.style.display = "none";
+      downloadPngBtn.style.display = "none";
       shareBtn.style.display = "flex";
       orderBtn.style.display = "none";
       spinBtn.disabled = true;
@@ -797,9 +897,8 @@
         spinBtn.disabled = false;
 
         prizeTitle.textContent = `🎉 Você ganhou R$ ${currentPrize},00 OFF!`;
-        prizeDesc.innerHTML = `Para <strong>desbloquear o cupom</strong>, compartilhe agora com <strong>3 amigos</strong> no WhatsApp:`;
-        couponDisplay.textContent = currentCoupon;
-        hintText.textContent = "⚠️ O botão de pedido no WhatsApp do Meu Pratinho só é liberado após enviar para 3 amigos.";
+        prizeDesc.innerHTML = `Para <strong>revelar o código e gerar seu cupom em PNG</strong>, compartilhe agora com <strong>3 amigos</strong> no WhatsApp:`;
+        hintText.textContent = "⚠️ O código do cupom não vai na mensagem para os amigos. Ele só aparece na sua imagem PNG após os 3 envios.";
 
         resultBox.style.display = "block";
         playWinSound();
@@ -808,14 +907,13 @@
       }, 4600);
     }
 
-    // Compartilhar com 3 amigos para liberar o cupom
+    // Compartilhar com 3 amigos (SEM o código do cupom)
     shareBtn.addEventListener("click", () => {
       playPopSound();
 
       const shareMessage =
-        `🎄 *Olha o que eu acabei de ganhar na Roleta de Natal do Meu Pratinho!*\n\n` +
-        `Ganhei *R$ ${currentPrize},00 de desconto*! Gire você também e garanta seu cupom!\n\n` +
-        `🎟️ Cupom: *${currentCoupon}*\n` +
+        `🎄 *Olha que promoção incrível de Natal do Meu Pratinho!*\n\n` +
+        `Girei a roleta no site e ganhei desconto na hora! Gire você também e garanta o seu cupom!\n\n` +
         `👉 Gire agora: ${SITE_URL}`;
 
       const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
@@ -830,26 +928,42 @@
           shareCount = REQUIRED_SHARES;
           updateShareUI();
 
+          // Gera o cupom em PNG contendo o valor e o código
+          gerarCupomPNG(currentPrize, currentCoupon);
+          couponPngWrap.style.display = "block";
+
           const orderMessage =
             `Olá, *Meu Pratinho*! 🎄🍽️\n` +
             `Girei a roleta de Natal no site e compartilhei com 3 amigos!\n\n` +
             `🎟️ *Meu Cupom:* ${currentCoupon}\n` +
             `💰 *Desconto:* R$ ${currentPrize},00 OFF\n\n` +
-            `Quero fazer meu pedido agora!`;
+            `Estou enviando meu cupom e quero fazer meu pedido agora!`;
 
           orderBtn.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_MEU_PRATINHO}&text=${encodeURIComponent(orderMessage)}`;
 
           resultBox.classList.add("unlocked");
-          couponDisplay.classList.remove("coupon-locked");
           shareBtn.style.display = "none";
+          downloadPngBtn.style.display = "flex";
           orderBtn.style.display = "flex";
-          prizeTitle.textContent = `✅ Cupom Liberado: R$ ${currentPrize},00 OFF!`;
-          prizeDesc.innerHTML = `Parabéns! Você enviou para os 3 amigos. Clique abaixo para enviar seu cupom no <strong>WhatsApp do Meu Pratinho</strong> (1 cupom por pedido):`;
+          prizeTitle.textContent = `✅ Cupom Gerado: R$ ${currentPrize},00 OFF!`;
+          prizeDesc.innerHTML = `Seu cupom em PNG está pronto! <strong>Baixe a imagem</strong> e clique abaixo para abrir o WhatsApp do <strong>Meu Pratinho</strong> (1 cupom por pedido):`;
           hintText.textContent = "🔄 Quer tentar um desconto maior? Clique em \"Girar Novamente\"!";
           playUnlockSound();
           launchConfetti();
         }
       }, 700);
+    });
+
+    // Baixar o cupom em PNG
+    downloadPngBtn.addEventListener("click", () => {
+      if (!currentCouponDataUrl) return;
+      playPopSound();
+      const link = document.createElement("a");
+      link.download = `cupom-meu-pratinho-${currentCoupon}.png`;
+      link.href = currentCouponDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     });
 
     // =====================================================
@@ -905,6 +1019,7 @@
   </script>
 </body>
 </html>
+
 
 
 
