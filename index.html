@@ -563,7 +563,7 @@
       <ul class="rules-list">
         <li class="highlight">⚠️ Limite por compra: Só é permitido usar <strong>1 (um) cupom por pedido ou por compra</strong>. Cupons não são cumulativos!</li>
         <li>🤝 <strong>Regra dos 3 amigos:</strong> Para revelar o código e gerar seu cupom em PNG, é obrigatório enviar o convite para <strong>3 amigos</strong> no WhatsApp.</li>
-        <li>🎁 <strong>Descontos válidos:</strong> R$ 1,00 OFF (85% de chance), R$ 2,00 OFF (10% de chance) ou R$ 3,00 OFF (5% de chance).</li>
+        <li>🎁 <strong>Descontos válidos:</strong> R$ 1,00 OFF (95% de chance), R$ 2,00 OFF (4% de chance) ou R$ 3,00 OFF (1% de chance).</li>
         <li>🔄 <strong>Giros livres:</strong> Você pode girar a roleta quantas vezes quiser, mas cada giro exige um novo compartilhamento com 3 amigos.</li>
         <li>📲 <strong>Validação:</strong> Baixe a imagem PNG do cupom e envie junto com a mensagem no WhatsApp oficial do <strong>Meu Pratinho</strong> ao fazer seu pedido.</li>
       </ul>
@@ -737,11 +737,12 @@
       });
     }
 
+    // PROBABILIDADES: 95% -> R$ 1 | 4% -> R$ 2 | 1% -> R$ 3
     function sortearPremio() {
       const r = Math.random() * 100;
-      if (r < 85) return 1; // 85% -> R$ 1,00
-      if (r < 95) return 2; // 10% -> R$ 2,00
-      return 3;             //  5% -> R$ 3,00
+      if (r < 95) return 1; // 95% -> R$ 1,00
+      if (r < 99) return 2; //  4% -> R$ 2,00
+      return 3;             //  1% -> R$ 3,00
     }
 
     function gerarCupom(valor) {
@@ -1019,6 +1020,7 @@
   </script>
 </body>
 </html>
+
 
 
 
